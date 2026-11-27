@@ -1,0 +1,45 @@
+
+name: Azure Bicep CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Bicep Templates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Bicep
+        run: |
+          az bicep install
+          az bicep version
+
+      - name: Build main template
+        run: az bicep build --file main.bicep
+
+      - name: Build storage module
+        run: az bicep build --file modules/storage.bicep
+
+      - name: Build RBAC module
+        run: az bicep build --file modules/rbac.bicep
+
+      - name: Build monitoring module
+        run: az bicep build --file modules/monitoring.bicep
+
+      - name: Build policy template
+        run: az bicep build --file policy/policy-assignment.bicep
+
+      - name: Build insecure test template
+        run: az bicep build --file tests/insecure-demo.bicep
