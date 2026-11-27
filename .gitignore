@@ -1,0 +1,46 @@
+# Local test files
+rbac-test.txt
+rbac-test-downloaded.txt
+monitoring-test-downloaded.txt
+
+# Generated deployment template
+main.json
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+
+# Azure credentials and deployment state
+.azure/
+*.tfstate
+*.tfstate.*
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal Azure deployment parameters
+params/dev.bicepparam
+
+# Private evidence and archives
+/evidence/
+/evidence.zip
+/evidence-public.zip
+
+# Generated deployment templates
+/main.json
+/modules/*.json
+/policy/*.json
+/params/dev.json
+/tests/insecure-demo.json
+
+# Local screenshots
+/modules/*.png
